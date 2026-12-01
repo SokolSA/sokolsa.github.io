@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fünf Barrierefreiheits-Probleme, die Sie im Onlineshop zuerst prüfen sollten – Siarhei Sokal</title>
+<meta name="description" content="Bilder, Formulare, Kontraste, Tastaturbedienung und unbenannte Buttons: fünf WCAG-2.2-Probleme, die Sie im Shop-Theme zuerst prüfen sollten, mit Erfolgskriterium und üblicher Lösung.">
+<link rel="canonical" href="https://sokolsa.github.io/de/barrierefreiheit-fehler-onlineshop.html">
+<link rel="alternate" hreflang="de" href="https://sokolsa.github.io/de/barrierefreiheit-fehler-onlineshop.html">
+<link rel="alternate" hreflang="en" href="https://sokolsa.github.io/accessibility-issues-online-shops.html">
+<link rel="alternate" hreflang="x-default" href="https://sokolsa.github.io/accessibility-issues-online-shops.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Siarhei Sokal">
+<meta property="og:title" content="Fünf Barrierefreiheits-Probleme, die Sie im Onlineshop zuerst prüfen sollten">
+<meta property="og:description" content="Bilder, Formulare, Kontraste, Tastaturbedienung und unbenannte Buttons: was Sie im Shop-Theme nach WCAG 2.2 AA prüfen sollten und wie die Korrektur aussieht.">
+<meta property="og:url" content="https://sokolsa.github.io/de/barrierefreiheit-fehler-onlineshop.html">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Fünf Barrierefreiheits-Probleme, die Sie im Onlineshop zuerst prüfen sollten","author":{"@type":"Person","name":"Siarhei Sokal"},"datePublished":"2026-12-01","inLanguage":"de","mainEntityOfPage":"https://sokolsa.github.io/de/barrierefreiheit-fehler-onlineshop.html"}</script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<header><a class="brand" href="index.html">Siarhei Sokal · Barrierefreiheit für Onlineshops</a><a class="lang" href="../accessibility-issues-online-shops.html" lang="en" hreflang="en">English</a></header>
+<main id="inhalt">
+  <h1>Fünf Barrierefreiheits-Probleme, die Sie im Onlineshop zuerst prüfen sollten</h1>
+  <p class="lead">Seit dem 28. Juni 2025 gilt das Barrierefreiheitsstärkungsgesetz (BFSG), die deutsche Umsetzung des European Accessibility Act, auch für Onlineshops, die an Verbraucher verkaufen. Der technische Maßstab dahinter ist WCAG 2.2 auf Stufe AA. Diese fünf Punkte sind ein praktischer Einstieg ins Shop-Theme. Zu jedem nenne ich das WCAG-Kriterium und die übliche Korrektur.</p>
+
+  <h2>1. Bilder ohne sinnvollen Alternativtext</h2>
+  <p>Produktfotos mit leerem Alt-Text oder Dateinamen als Beschreibung, und dekorative Bilder, die ein Screenreader trotzdem vorliest. Kriterium: 1.1.1 Nicht-Text-Inhalt.</p>
+  <p><strong>Korrektur:</strong> im Alt-Text beschreiben, was am Produkt wichtig ist (nicht „image1.jpg“), und rein dekorativen Bildern ein leeres <code>alt=""</code> geben, damit sie übersprungen werden.</p>
+
+  <h2>2. Formularfelder ohne Beschriftung oder verständliche Fehlermeldung</h2>
+  <p>Such-, Newsletter-, Login- und Checkout-Felder, die nur einen Platzhaltertext haben, und Fehlermeldungen, die nur rot markiert sind. Kriterien: 1.3.1 Info und Beziehungen, 3.3.1 Fehlererkennung, 3.3.2 Beschriftungen oder Anweisungen.</p>
+  <p><strong>Korrektur:</strong> zu jedem Feld ein sichtbares <code>&lt;label&gt;</code>, Fehlertext mit Feldname und Problem, und eine Fehlermeldung, die auch von Hilfstechnologien angesagt wird.</p>
+
+  <h2>3. Zu wenig Kontrast und Information nur über Farbe</h2>
+  <p>Hellgrauer Text, Sonderpreise oder Lagerstatus, die sich nur durch die Farbe unterscheiden, und Buttons, die auf farbigem Hintergrund verschwinden. Kriterien: 1.4.3 Kontrast (Minimum), 1.4.1 Benutzung von Farbe.</p>
+  <p><strong>Korrektur:</strong> mindestens 4,5:1 Kontrast für normalen Text und 3:1 für großen Text und Bedienelemente, und neben jedem Farbsignal ein zweites Merkmal (Text oder Symbol).</p>
+
+  <h2>4. Tastaturbedienung und Fokus</h2>
+  <p>Menüs, Filter, Produktgalerien, Cookie-Banner und Pop-ups, die sich per Tastatur nicht erreichen oder schließen lassen, oder bei denen der Fokusrahmen entfernt wurde. In WCAG 2.2 darf außerdem ein fixierter Header das fokussierte Element nicht verdecken. Kriterien: 2.1.1 Tastatur, 2.1.2 Keine Tastaturfalle, 2.4.7 Fokus sichtbar, 2.4.11 Fokus nicht verdeckt (Minimum).</p>
+  <p><strong>Korrektur:</strong> echte Buttons und Links verwenden, einen sichtbaren Fokusstil behalten, Dialoge mit Escape schließen und den Fokus an die vorherige Stelle zurückgeben.</p>
+
+  <h2>5. Buttons und Links ohne Namen</h2>
+  <p>Warenkorb-, Such- und Menü-Buttons, die nur ein Symbol zeigen, und Links, die nur „hier klicken“ oder „mehr“ heißen. Kriterien: 4.1.2 Name, Rolle, Wert, 2.4.4 Linkzweck (im Kontext). Auch zu kleine Klickflächen gehören dazu (2.5.8 Zielgröße (Minimum), 24 mal 24 Pixel).</p>
+  <p><strong>Korrektur:</strong> jedem Bedienelement einen Textnamen geben (sichtbarer Text oder <code>aria-label</code>), Linktexte so wählen, dass sie das Ziel nennen, und Klickflächen ausreichend groß halten.</p>
+
+  <h2>Ein schneller Selbsttest</h2>
+  <ul>
+    <li>Maus weglegen und Startseite, Produktseite, Warenkorb und Checkout nur mit der Tab-Taste durchgehen.</li>
+    <li>Den Browser auf 200 Prozent zoomen und prüfen, ob etwas bricht oder verschwindet.</li>
+    <li>Ein automatisches Prüftool wie Lighthouse oder axe laufen lassen. Es findet nur einen Teil der Probleme, ist also ein Anfang und kein Urteil.</li>
+  </ul>
+
+  <h2>Was ich anbiete</h2>
+  <p>Ich prüfe Shop-Themes nach WCAG 2.2 AA und behebe die Probleme im Theme-Code, für WooCommerce, Shopware und individuelle Shops. Dieser Artikel ist eine allgemeine Information und keine Rechtsberatung. Für die rechtliche Seite wenden Sie sich bitte an eine Kanzlei. Wie ein Audit-Bericht aussieht, zeigt das <a href="../audit-beispiel.html" hreflang="en">Beispiel-Audit</a> (auf Englisch), oder <a href="index.html#kontakt">schreiben Sie mir</a> per E-Mail.</p>
+</main>
+<footer><p><a href="index.html">Startseite</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="../accessibility-issues-online-shops.html" lang="en" hreflang="en">English</a></p></footer>
+</body>
+</html>
