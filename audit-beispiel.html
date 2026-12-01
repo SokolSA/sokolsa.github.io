@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample accessibility audit: WooCommerce demo shop – Siarhei Sokal</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<header><a class="brand" href="index.html">Siarhei Sokal · Barrierefreiheit für Onlineshops</a></header>
+<main id="inhalt">
+  <h1>Sample accessibility audit: WooCommerce demo shop</h1>
+  <p><strong>Scope:</strong> public demo store of a popular WooCommerce theme (Flatsome Classic demo). Pages: home, shop archive, product page, cart. Date: 1 December 2026.</p>
+  <p><strong>Method:</strong> automated DOM checks in a real browser (images, form labels, headings, link and button names, landmarks, duplicate IDs, text contrast on solid backgrounds).</p>
+  <p><strong>Not included:</strong> screen reader testing, full keyboard walkthrough, checkout with real data, mobile zoom and reflow, PDF and video content.</p>
+  <div class="card"><p><strong>Status:</strong> this is an example of the report format on a theme demo site. It is not a legal assessment and not a conformance statement for BFSG or EAA, and it gives no guarantee of conformance.</p></div>
+
+  <h2>Summary</h2>
+  <p>The demo is in better shape than typical custom shops on basic markup: all images have alt attributes, every link and button has a name, there are no duplicate IDs and a skip link exists. The findings below come from an automated pass; a manual pass would add more.</p>
+
+  <table>
+    <caption class="sr-only">Findings</caption>
+    <thead><tr><th scope="col">#</th><th scope="col">Finding</th><th scope="col">WCAG</th><th scope="col">Where</th><th scope="col">Priority</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Form fields without an accessible label (2 on home; 4 on shop, product and cart pages, e.g. the newsletter email field)</td><td>1.3.1, 3.3.2, 4.1.2</td><td>Shop, product, cart</td><td>High</td></tr>
+      <tr><td>2</td><td>Page without an h1 (shop archive, cart)</td><td>1.3.1, 2.4.6</td><td>Shop, cart</td><td>Medium</td></tr>
+      <tr><td>3</td><td>Heading level skipped (one skip on each tested page)</td><td>1.3.1</td><td>All</td><td>Low to medium</td></tr>
+      <tr><td>4</td><td>Low contrast: checkout step labels "Checkout details" and "Order Complete" at 1.61:1 (3:1 needed for large text); step number badges white on light grey at 1.61:1</td><td>1.4.3</td><td>Cart (checkout steps)</td><td>High</td></tr>
+      <tr><td>5</td><td>Non-descriptive link text ("Read more", 2 instances)</td><td>2.4.4</td><td>Shop</td><td>Low</td></tr>
+      <tr><td>6</td><td>22 images with empty alt on the shop archive: correct for decorative images, but must be verified that product images are not among them</td><td>1.1.1</td><td>Shop</td><td>Verify</td></tr>
+      <tr><td>7</td><td>Two main landmarks</td><td>1.3.1</td><td>Home</td><td>Low</td></tr>
+    </tbody>
+  </table>
+  <p><strong>Needs manual confirmation:</strong> the "Skip to content" link measured 1.11:1 contrast. It is probably hidden until focus, so this is likely a false positive.</p>
+
+  <h2>Suggested fix approach for a theme like this</h2>
+  <ol>
+    <li>Add visible labels or aria-labels to the newsletter and search fields in the theme templates; check plugin-generated fields.</li>
+    <li>Output one h1 per page template (shop archive title, cart title) and fix heading order in widgets and footer.</li>
+    <li>Raise the contrast of the checkout step indicator (at least 4.5:1 for small text, 3:1 for large text) with a child-theme CSS override.</li>
+    <li>Replace generic "Read more" with link text that names the product, or add an aria-label.</li>
+    <li>Re-test after the fixes, then run keyboard and screen reader passes on cart and checkout.</li>
+  </ol>
+
+  <h2>What a real engagement delivers</h2>
+  <ul>
+    <li>A prioritised findings list like the table above, with screenshots and selectors</li>
+    <li>Fixes in theme or child-theme code, with a change log</li>
+    <li>A re-test report after the fixes</li>
+    <li>Technical input for the accessibility statement (the legal wording stays with your lawyer)</li>
+  </ul>
+
+  <h2>Limits</h2>
+  <p>Automated tools find only part of the issues. This report does not state legal compliance with BFSG or the EAA and gives no guarantee of conformance.</p>
+  <p><a href="index.html">Back to the start page</a></p>
+</main>
+<footer><p>IE Siarhei Sokal (Einzelunternehmer) · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></footer>
+</body>
+</html>
