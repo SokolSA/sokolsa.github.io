@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five accessibility issues to check first in an online shop – Siarhei Sokal</title>
+<meta name="description" content="Images, forms, contrast, keyboard focus and unnamed buttons: five WCAG 2.2 issues worth checking first in an online shop theme, with the success criterion and the usual fix.">
+<link rel="canonical" href="https://sokolsa.github.io/accessibility-issues-online-shops.html">
+<link rel="alternate" hreflang="en" href="https://sokolsa.github.io/accessibility-issues-online-shops.html">
+<link rel="alternate" hreflang="de" href="https://sokolsa.github.io/de/barrierefreiheit-fehler-onlineshop.html">
+<link rel="alternate" hreflang="x-default" href="https://sokolsa.github.io/accessibility-issues-online-shops.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Siarhei Sokal">
+<meta property="og:title" content="Five accessibility issues to check first in an online shop">
+<meta property="og:description" content="Images, forms, contrast, keyboard focus and unnamed buttons: what to check in a shop theme against WCAG 2.2 AA, and how to fix it.">
+<meta property="og:url" content="https://sokolsa.github.io/accessibility-issues-online-shops.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Five accessibility issues to check first in an online shop","author":{"@type":"Person","name":"Siarhei Sokal"},"datePublished":"2026-12-01","inLanguage":"en","mainEntityOfPage":"https://sokolsa.github.io/accessibility-issues-online-shops.html"}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="index.html">Siarhei Sokal · Accessibility for online shops</a><a class="lang" href="de/barrierefreiheit-fehler-onlineshop.html" lang="de" hreflang="de">Deutsch</a></header>
+<main id="main">
+  <h1>Five accessibility issues to check first in an online shop</h1>
+  <p class="lead">Since 28 June 2025 the European Accessibility Act, in Germany the BFSG, applies to online shops that sell to consumers. The technical standard behind it is WCAG 2.2 level AA. These five issues are a practical place to start in a shop theme. Each one names the WCAG criterion and the usual fix.</p>
+
+  <h2>1. Images without useful alternative text</h2>
+  <p>Product photos with an empty or file-name alt text, and decorative images that a screen reader announces anyway. Criterion: 1.1.1 Non-text Content.</p>
+  <p><strong>Fix:</strong> describe what matters about the product in the alt text (not "image1.jpg"), and give purely decorative images an empty <code>alt=""</code> so they are skipped.</p>
+
+  <h2>2. Form fields without proper labels or clear errors</h2>
+  <p>Search, newsletter, login and checkout fields that rely on placeholder text only, and error messages shown only in red. Criteria: 1.3.1 Info and Relationships, 3.3.1 Error Identification, 3.3.2 Labels or Instructions.</p>
+  <p><strong>Fix:</strong> a visible <code>&lt;label&gt;</code> linked to every field, error text that names the field and the problem, and an error message that is announced to assistive technology.</p>
+
+  <h2>3. Low contrast and information shown by colour only</h2>
+  <p>Light grey text, sale prices or stock status that differ only by colour, and buttons that disappear on a coloured background. Criteria: 1.4.3 Contrast (Minimum), 1.4.1 Use of Color.</p>
+  <p><strong>Fix:</strong> at least 4.5:1 contrast for normal text and 3:1 for large text and interface components, and a second cue (text or icon) next to every colour signal.</p>
+
+  <h2>4. Keyboard use and focus</h2>
+  <p>Menus, filters, product galleries, cookie banners and pop-ups that cannot be reached or closed with the keyboard, or where the focus outline is removed. In WCAG 2.2 a sticky header must also not cover the focused element. Criteria: 2.1.1 Keyboard, 2.1.2 No Keyboard Trap, 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured (Minimum).</p>
+  <p><strong>Fix:</strong> use real buttons and links, keep a visible focus style, close dialogs with Escape and return focus to where the user was.</p>
+
+  <h2>5. Buttons and links without a name</h2>
+  <p>Icon-only cart, search and menu buttons, and links that just say "click here" or "more". Criteria: 4.1.2 Name, Role, Value, 2.4.4 Link Purpose (In Context). Small touch targets also fall here (2.5.8 Target Size (Minimum), 24 by 24 pixels).</p>
+  <p><strong>Fix:</strong> give every control a text name (visible text or <code>aria-label</code>), make link text say where it goes, and keep tap targets large enough.</p>
+
+  <h2>A quick check you can do yourself</h2>
+  <ul>
+    <li>Put the mouse aside and go through the home page, a product page, the cart and the checkout with the Tab key only.</li>
+    <li>Zoom the browser to 200 percent and see whether anything breaks or hides.</li>
+    <li>Run an automated checker such as Lighthouse or axe. It finds only part of the problems, so treat it as a start, not a verdict.</li>
+  </ul>
+
+  <h2>What I do</h2>
+  <p>I audit shop themes against WCAG 2.2 AA and fix the issues in the theme code, for WooCommerce, Shopware and custom shops. This article is general information, not legal advice. For the legal side, please ask a lawyer. You can see how an audit report looks in the <a href="audit-beispiel.html">sample audit</a>, or <a href="index.html#contact">get in touch</a> by email.</p>
+</main>
+<footer><p><a href="index.html">Home</a> · <a href="legal.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · <a href="de/barrierefreiheit-fehler-onlineshop.html" lang="de" hreflang="de">Deutsch</a></p></footer>
+</body>
+</html>
