@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo Dental 3</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Noto+Sans+Georgian:wght@400;700;800&display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;line-height:1.55}.wrap{max-width:1080px;margin:0 auto;padding:24px 20px}
+h1,h2{line-height:1.2;margin:0 0 16px}[hidden]{display:none!important}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.langs{display:flex;gap:8px}button{font:inherit;cursor:pointer}.langs button{min-width:52px;min-height:44px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}.actions a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;text-decoration:none;font-weight:700}
+.book{display:flex;flex-wrap:wrap;gap:28px}.book>div:first-child{flex:1 1 260px}.form{flex:1 1 280px;display:flex;flex-direction:column;gap:14px;min-width:0}
+label{display:flex;flex-direction:column;gap:4px}input,select{width:100%;min-height:48px;padding:0 12px;font:inherit}
+#slots{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.slot{min-width:74px;min-height:44px}#send{min-height:52px;font-weight:700}#sent{padding:12px}
+.contacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+body{background:#fff;color:#14213d;font-family:'Nunito','Noto Sans Georgian',sans-serif;font-size:17px}
+.logo{font-size:24px;font-weight:800;color:#1d4ed8}.langs button{border:2px solid #14213d;border-radius:12px;background:#fff;color:#14213d;font-weight:700}.langs button[aria-pressed=true]{background:#14213d;color:#fff}
+.hero{background:#ffd43b;border-radius:32px;padding:32px 22px;align-items:flex-start}h1{font-size:clamp(32px,6vw,54px);font-weight:800}h2{font-size:28px;font-weight:800}
+.actions .b{border:2px solid #14213d;border-radius:16px;color:#14213d}.sheet{flex:1 1 300px;min-width:0;background:#fff;border-radius:24px;padding:22px;box-shadow:0 8px 0 #14213d}.sheet .form{flex:none}
+input,select{border:2px solid #64748b;border-radius:14px;background:#fff;color:#14213d}.slot{border:2px solid #1d4ed8;border-radius:14px;background:#fff;color:#1d4ed8;font-weight:700}.slot[aria-pressed=true]{background:#1d4ed8;color:#fff}
+#send{border:0;border-radius:16px;background:#1d4ed8;color:#fff}#sent{background:#dbeafe;border-radius:14px}
+#cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}.card{display:flex;flex-direction:column;justify-content:space-between;gap:12px;border-radius:24px;padding:18px;background:#dbeafe;min-width:0;overflow-wrap:anywhere}
+.card:nth-child(3n+2){background:#fde2e4}.card:nth-child(3n){background:#d8f3dc}.name{font-weight:800;line-height:1.3}.text{font-size:15px}.price{font-weight:800}.note{font-size:14px}
+.contacts>div{border:2px solid #14213d;border-radius:20px;padding:18px}
+</style>
+</head>
+<body>
+<div style="text-align:center;padding:8px 16px;font-size:14px;background:#000;color:#fff" data-t="demo"></div>
+<header class="wrap"><div class="logo">Demo Dental</div><div class="langs"><button type="button" data-lang="ka">ქარ</button><button type="button" data-lang="ru">Рус</button><button type="button" data-lang="en">Eng</button></div></header>
+<section class="wrap" id="book"><div class="book hero"><div><h1 class="" data-t="title"></h1><p class="" data-t="sub"></p><p class="" data-t="bookText"></p><div class="actions"><a class="b" href="#contact" data-t="contact"></a></div></div><div class="sheet"><h2 class="" data-t="book"></h2><div class="form"><label><span class="" data-t="name"></span><input type="text" autocomplete="off"></label><label><span class="" data-t="phone"></span><input type="tel" autocomplete="off"></label><label><span class="" data-t="service"></span><select id="service"></select></label><div><div class="lbl" data-t="time"></div><div id="slots"></div></div><button type="button" id="send" data-t="send"></button><div id="sent" role="status" hidden data-t="sentText"></div></div></div></div></section>
+<section class="wrap"><h2 class="" data-t="servicesTitle"></h2><div id="cards"></div><p class="note" data-t="priceNote"></p></section>
+<section id="contact" class="wrap"><h2 class="" data-t="contact"></h2><div class="contacts"><div><strong class="" data-t="addrTitle"></strong><div class="" data-t="addr"></div></div><div><strong class="" data-t="hoursTitle"></strong><div class="" data-t="hours"></div></div><div><strong><span class="" data-t="phone"></span> / WhatsApp</strong><div>+995 5XX XX XX XX</div></div></div></section>
+<script>
+const L = {
+      ka: {
+        demo: 'სადემონსტრაციო გვერდი. კლინიკა გამოგონილია.',
+        title: 'ჯანმრთელი კბილები, გასაგები ფასები',
+        sub: 'ჩაეწერეთ ვიზიტზე ონლაინ, ზარის გარეშე.',
+        book: 'ონლაინ ჩაწერა', contact: 'კონტაქტი', servicesTitle: 'მომსახურება',
+        priceNote: 'ფასები მოცემულია მხოლოდ მაგალითისთვის.', from: ' ₾-დან',
+        services: [['კონსულტაცია','დათვალიერება და მკურნალობის გეგმა'],['პროფესიონალური წმენდა','ქვისა და ნადების მოცილება'],['კარიესის მკურნალობა','დაბჟენა'],['იმპლანტაცია','დაკარგული კბილის აღდგენა'],['გათეთრება','კბილების გათეთრება კლინიკაში'],['ბავშვთა სტომატოლოგია','მშვიდი ვიზიტი პატარებისთვის']],
+        bookText: 'აირჩიეთ მომსახურება და სასურველი დრო. ადმინისტრატორი დაგიდასტურებთ ვიზიტს.',
+        name: 'სახელი', phone: 'ტელეფონი', service: 'მომსახურება', time: 'სასურველი დრო', send: 'გაგზავნა',
+        sentText: 'ეს დემოა: მოთხოვნა არსად გაიგზავნა.',
+        addrTitle: 'მისამართი', addr: 'თბილისი, [ქუჩა და ნომერი]', hoursTitle: 'სამუშაო საათები', hours: 'ორშ–შაბ, 10:00–19:00'
+      },
+      ru: {
+        demo: 'Демонстрационная страница. Клиника вымышленная.',
+        title: 'Здоровые зубы и понятные цены',
+        sub: 'Запишитесь на приём онлайн, без звонков.',
+        book: 'Записаться онлайн', contact: 'Контакты', servicesTitle: 'Услуги',
+        priceNote: 'Цены указаны только для примера.', from: ' ₾',
+        services: [['Консультация','Осмотр и план лечения'],['Профессиональная чистка','Удаление камня и налёта'],['Лечение кариеса','Пломбирование'],['Имплантация','Восстановление утраченного зуба'],['Отбеливание','Отбеливание в клинике'],['Детская стоматология','Спокойный приём для детей']],
+        bookText: 'Выберите услугу и удобное время. Администратор подтвердит визит.',
+        name: 'Имя', phone: 'Телефон', service: 'Услуга', time: 'Удобное время', send: 'Отправить',
+        sentText: 'Это демо: заявка никуда не отправлена.',
+        addrTitle: 'Адрес', addr: 'Тбилиси, [улица и дом]', hoursTitle: 'Часы работы', hours: 'Пн–Сб, 10:00–19:00'
+      },
+      en: {
+        demo: 'Demo page. The clinic is fictional.',
+        title: 'Healthy teeth, clear prices',
+        sub: 'Book your visit online, no phone call needed.',
+        book: 'Book online', contact: 'Contacts', servicesTitle: 'Services',
+        priceNote: 'Prices are examples only.', from: ' ₾',
+        services: [['Consultation','Check-up and treatment plan'],['Professional cleaning','Tartar and plaque removal'],['Cavity treatment','Fillings'],['Implants','Replacing a missing tooth'],['Whitening','In-clinic whitening'],['Children’s dentistry','A calm visit for kids']],
+        bookText: 'Pick a service and a time. The front desk will confirm your visit.',
+        name: 'Name', phone: 'Phone', service: 'Service', time: 'Preferred time', send: 'Send request',
+        sentText: 'This is a demo: nothing was sent.',
+        addrTitle: 'Address', addr: 'Tbilisi, [street and number]', hoursTitle: 'Opening hours', hours: 'Mon–Sat, 10:00–19:00'
+      }
+    };
+const prices=[50,120,100,1200,350,70], times=['10:00','12:30','15:00','17:30'];
+let lang='ka', slot='';
+const $=(s)=>document.querySelector(s), $$=(s)=>document.querySelectorAll(s);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function drawSlots(){$('#slots').replaceChildren(...times.map(x=>{const b=el('button','slot',x);b.type='button';b.setAttribute('aria-pressed',slot===x);b.onclick=()=>{slot=x;$('#sent').hidden=true;drawSlots();};return b;}));}
+function render(){const d=L[lang];document.documentElement.lang=lang;
+$$('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);
+$$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+const price=i=>lang==='en'?'from '+prices[i]+' ₾':lang==='ru'?'от '+prices[i]+' ₾':prices[i]+d.from;
+$('#cards').replaceChildren(...d.services.map((s,i)=>{const c=el('div','card'),t=el('div','info');t.append(el('div','name',s[0]),el('div','text',s[1]));c.append(t,el('div','price',price(i)));return c;}));
+const sel=$('#service'),idx=Math.max(sel.selectedIndex,0);sel.replaceChildren(...d.services.map(s=>el('option','',s[0])));sel.selectedIndex=idx;
+$('#sent').hidden=true;drawSlots();}
+$$('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render();});
+$('#send').onclick=()=>$('#sent').hidden=false;
+const q=new URLSearchParams(location.search).get('lang');if(q&&Object.hasOwn(L,q))lang=q;
+render();
+</script>
+</body>
+</html>
