@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Demo Dental</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Noto+Sans:wght@400;500;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0b5563}a:hover{color:#083d47}
+</style>
+<style>*{box-sizing:border-box}input,select{width:100%}</style>
+</head>
+<body>
+<div style="font-family: 'Noto Sans', 'Noto Sans Georgian', sans-serif; background: #f4f8f8; color: #10262b; line-height: 1.55">
+  <div style="background: #10262b; color: #ffffff; text-align: center; padding: 8px 16px; font-size: 14px"><span data-t="demo"></span></div>
+
+  <header style="max-width: 1080px; margin: 0 auto; padding: 20px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+    <div style="font-size: 22px; font-weight: 700; color: #0b5563">Demo Dental</div>
+    <div style="display: flex; gap: 8px">
+      <button type="button" data-lang="ka" style="min-width: 52px; min-height: 44px; border-radius: 22px; border: 1px solid #0b5563; font: inherit; cursor: pointer">ქარ</button>
+      <button type="button" data-lang="ru" style="min-width: 52px; min-height: 44px; border-radius: 22px; border: 1px solid #0b5563; font: inherit; cursor: pointer">Рус</button>
+      <button type="button" data-lang="en" style="min-width: 52px; min-height: 44px; border-radius: 22px; border: 1px solid #0b5563; font: inherit; cursor: pointer">Eng</button>
+    </div>
+  </header>
+
+  <section style="max-width: 1080px; margin: 0 auto; padding: 20px">
+    <div style="background: #0b5563; color: #ffffff; border-radius: 24px; padding: 48px 28px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start">
+      <h1 style="margin: 0; font-size: 40px; line-height: 1.2; max-width: 18em"><span data-t="title"></span></h1>
+      <p style="margin: 0; font-size: 18px; max-width: 34em"><span data-t="sub"></span></p>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <a href="#book" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 24px; background: #ffffff; color: #0b5563; font-weight: 700; text-decoration: none"><span data-t="book"></span></a>
+        <a href="#contact" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 24px; border: 1px solid #ffffff; color: #ffffff; text-decoration: none"><span data-t="contact"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="max-width: 1080px; margin: 0 auto; padding: 20px">
+    <h2 style="margin: 0 0 16px; font-size: 28px"><span data-t="servicesTitle"></span></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px" id="cards">
+    </div>
+    <p style="margin: 12px 0 0; font-size: 14px; color: #46646a"><span data-t="priceNote"></span></p>
+  </section>
+
+  <section id="book" style="max-width: 1080px; margin: 0 auto; padding: 20px">
+    <div style="background: #ffffff; border: 1px solid #d5e3e4; border-radius: 24px; padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
+      <div style="flex: 1 1 260px">
+        <h2 style="margin: 0 0 10px; font-size: 28px"><span data-t="book"></span></h2>
+        <p style="margin: 0; color: #46646a"><span data-t="bookText"></span></p>
+      </div>
+      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 12px">
+        <label style="display: flex; flex-direction: column; gap: 4px"><span data-t="name"></span>
+          <input type="text" style="min-height: 46px; border: 1px solid #8aa6aa; border-radius: 10px; padding: 0 12px; font: inherit">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px"><span data-t="phone"></span>
+          <input type="tel" style="min-height: 46px; border: 1px solid #8aa6aa; border-radius: 10px; padding: 0 12px; font: inherit">
+        </label>
+        <label style="display: flex; flex-direction: column; gap: 4px"><span data-t="service"></span>
+          <select id="service" style="min-height: 46px; border: 1px solid #8aa6aa; border-radius: 10px; padding: 0 12px; font: inherit; background: #ffffff">
+            
+          </select>
+        </label>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div><span data-t="time"></span></div>
+          <div id="slots" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+        </div>
+        <button type="button" id="send" style="min-height: 50px; border: 0; border-radius: 25px; background: #0b5563; color: #ffffff; font: inherit; font-weight: 700; cursor: pointer"><span data-t="send"></span></button>
+        <div id="sent" hidden role="status" style="background: #e2f0ee; border-radius: 10px; padding: 12px"><span data-t="sentText"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="max-width: 1080px; margin: 0 auto; padding: 20px 20px 48px">
+    <h2 style="margin: 0 0 16px; font-size: 28px"><span data-t="contact"></span></h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+      <div style="background: #ffffff; border: 1px solid #d5e3e4; border-radius: 16px; padding: 20px"><div style="font-weight: 700"><span data-t="addrTitle"></span></div><div><span data-t="addr"></span></div></div>
+      <div style="background: #ffffff; border: 1px solid #d5e3e4; border-radius: 16px; padding: 20px"><div style="font-weight: 700"><span data-t="hoursTitle"></span></div><div><span data-t="hours"></span></div></div>
+      <div style="background: #ffffff; border: 1px solid #d5e3e4; border-radius: 16px; padding: 20px"><div style="font-weight: 700"><span data-t="phone"></span> / WhatsApp</div><div>+995 5XX XX XX XX</div></div>
+    </div>
+  </section>
+</div>
+<script>
+const L = {
+      ka: {
+        demo: 'სადემონსტრაციო გვერდი. კლინიკა გამოგონილია.',
+        title: 'ჯანმრთელი კბილები, გასაგები ფასები',
+        sub: 'ჩაეწერეთ ვიზიტზე ონლაინ, ზარის გარეშე.',
+        book: 'ონლაინ ჩაწერა', contact: 'კონტაქტი', servicesTitle: 'მომსახურება',
+        priceNote: 'ფასები მოცემულია მხოლოდ მაგალითისთვის.', from: ' ₾-დან',
+        services: [['კონსულტაცია','დათვალიერება და მკურნალობის გეგმა'],['პროფესიონალური წმენდა','ქვისა და ნადების მოცილება'],['კარიესის მკურნალობა','დაბჟენა'],['იმპლანტაცია','დაკარგული კბილის აღდგენა'],['გათეთრება','კბილების გათეთრება კლინიკაში'],['ბავშვთა სტომატოლოგია','მშვიდი ვიზიტი პატარებისთვის']],
+        bookText: 'აირჩიეთ მომსახურება და სასურველი დრო. ადმინისტრატორი დაგიდასტურებთ ვიზიტს.',
+        name: 'სახელი', phone: 'ტელეფონი', service: 'მომსახურება', time: 'სასურველი დრო', send: 'გაგზავნა',
+        sentText: 'ეს დემოა: მოთხოვნა არსად გაიგზავნა.',
+        addrTitle: 'მისამართი', addr: 'თბილისი, [ქუჩა და ნომერი]', hoursTitle: 'სამუშაო საათები', hours: 'ორშ–შაბ, 10:00–19:00'
+      },
+      ru: {
+        demo: 'Демонстрационная страница. Клиника вымышленная.',
+        title: 'Здоровые зубы и понятные цены',
+        sub: 'Запишитесь на приём онлайн, без звонков.',
+        book: 'Записаться онлайн', contact: 'Контакты', servicesTitle: 'Услуги',
+        priceNote: 'Цены указаны только для примера.', from: ' ₾',
+        services: [['Консультация','Осмотр и план лечения'],['Профессиональная чистка','Удаление камня и налёта'],['Лечение кариеса','Пломбирование'],['Имплантация','Восстановление утраченного зуба'],['Отбеливание','Отбеливание в клинике'],['Детская стоматология','Спокойный приём для детей']],
+        bookText: 'Выберите услугу и удобное время. Администратор подтвердит визит.',
+        name: 'Имя', phone: 'Телефон', service: 'Услуга', time: 'Удобное время', send: 'Отправить',
+        sentText: 'Это демо: заявка никуда не отправлена.',
+        addrTitle: 'Адрес', addr: 'Тбилиси, [улица и дом]', hoursTitle: 'Часы работы', hours: 'Пн–Сб, 10:00–19:00'
+      },
+      en: {
+        demo: 'Demo page. The clinic is fictional.',
+        title: 'Healthy teeth, clear prices',
+        sub: 'Book your visit online, no phone call needed.',
+        book: 'Book online', contact: 'Contacts', servicesTitle: 'Services',
+        priceNote: 'Prices are examples only.', from: ' ₾',
+        services: [['Consultation','Check-up and treatment plan'],['Professional cleaning','Tartar and plaque removal'],['Cavity treatment','Fillings'],['Implants','Replacing a missing tooth'],['Whitening','In-clinic whitening'],['Children’s dentistry','A calm visit for kids']],
+        bookText: 'Pick a service and a time. The front desk will confirm your visit.',
+        name: 'Name', phone: 'Phone', service: 'Service', time: 'Preferred time', send: 'Send request',
+        sentText: 'This is a demo: nothing was sent.',
+        addrTitle: 'Address', addr: 'Tbilisi, [street and number]', hoursTitle: 'Opening hours', hours: 'Mon–Sat, 10:00–19:00'
+      }
+    };
+const prices=[50,120,100,1200,350,70], times=['10:00','12:30','15:00','17:30'];
+let lang='ka', slot='';
+const $=(s)=>document.querySelector(s);
+function el(tag,text,css){const e=document.createElement(tag);e.textContent=text;if(css)e.style.cssText=css;return e;}
+function paint(b,on){b.setAttribute('aria-pressed',on);b.style.background=on?'#0b5563':'#ffffff';b.style.color=on?'#ffffff':'#0b5563';}
+function drawSlots(){const box=$('#slots');box.replaceChildren(...times.map(x=>{const b=el('button',x,'min-width:74px;min-height:44px;border-radius:10px;border:1px solid #0b5563;font:inherit;cursor:pointer');b.type='button';paint(b,slot===x);b.onclick=()=>{slot=x;$('#sent').hidden=true;drawSlots();};return b;}));}
+function render(){const d=L[lang];document.documentElement.lang=lang;
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=d[e.dataset.t]);
+document.querySelectorAll('[data-lang]').forEach(b=>paint(b,b.dataset.lang===lang));
+const price=i=>lang==='en'?'from '+prices[i]+' ₾':lang==='ru'?'от '+prices[i]+' ₾':prices[i]+d.from;
+$('#cards').replaceChildren(...d.services.map((s,i)=>{const c=el('div','','background:#fff;border:1px solid #d5e3e4;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:8px');c.append(el('div',s[0],'font-weight:700;font-size:18px'),el('div',s[1],'color:#46646a'),el('div',price(i),'color:#0b5563;font-weight:700'));return c;}));
+const sel=$('#service'),idx=Math.max(sel.selectedIndex,0);sel.replaceChildren(...d.services.map(s=>el('option',s[0])));sel.selectedIndex=idx;
+$('#sent').hidden=true;drawSlots();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render();});
+$('#send').onclick=()=>$('#sent').hidden=false;
+const q=new URLSearchParams(location.search).get('lang');if(q&&Object.hasOwn(L,q))lang=q;
+render();
+</script>
+</body>
+</html>
